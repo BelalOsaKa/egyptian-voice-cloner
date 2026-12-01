@@ -1,0 +1,15 @@
+Egyptian Voice Cloner
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project uses, but does not include, the following Apache-2.0 works, which are downloaded
+when you install and run it:
+
+- VoiceTut-TTS by Mohammed Aly — Egyptian-Arabic text-to-speech and zero-shot voice cloning model
+  and library. https://github.com/MohammedAly22/VoiceTuT-TTS
+  https://huggingface.co/mohammedaly22/VoiceTut-TTS
+- OmniVoice by the k2-fsa project — the base speech model VoiceTut-TTS is fine-tuned from.
+  https://github.com/k2-fsa/OmniVoice
+
+The speech model, its weights and the Egyptian-Arabic text normalization belong to their
+authors. This project adds the voice library, long-script chunking with pauses, the command
+line and the web UI.

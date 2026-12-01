@@ -1,0 +1,25 @@
+# Your saved voices: a reference clip is enough for anyone to clone that voice. Never commit it.
+voices/
+# generated audio
+outputs/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+!examples/*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# model / wheel downloads
+wheels/
+hf/
+.gradio/

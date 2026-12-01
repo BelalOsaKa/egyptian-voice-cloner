@@ -1,0 +1,10 @@
+# Install PyTorch FIRST, matching your GPU (see README), e.g.
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+# then:  pip install -r requirements.txt
+# Tested with torch/torchaudio 2.11.0+cu126, Python 3.11, Windows 11, GTX 1650 (4 GB).
+omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git
+voicetut-tts>=0.1.1
+soundfile
+numpy
+librosa
+gradio>=6.0

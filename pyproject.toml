@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egyptian-voice-cloner"
+version = "0.1.0"
+description = "Speak any Egyptian-Arabic text in your own cloned voice: saved voices, long scripts, CLI and web UI (built on VoiceTut-TTS)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+keywords = ["tts", "voice-cloning", "egyptian-arabic", "arabic", "text-to-speech", "voicetut", "omnivoice"]
+dependencies = [
+    "voicetut-tts>=0.1.1",
+    "soundfile",
+    "numpy",
+    "librosa",
+    "gradio>=6.0",
+]
+# PyTorch and OmniVoice are installed separately (see README): torch must match your CUDA,
+# and OmniVoice is not on PyPI.
+
+[project.scripts]
+evc = "egyptian_voice_cloner.cli:main"
+
+[tool.setuptools]
+packages = ["egyptian_voice_cloner"]
