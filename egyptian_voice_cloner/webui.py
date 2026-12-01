@@ -140,6 +140,8 @@ def launch(lib: VoiceLibrary = None, port: int = 7860, share: bool = False, clon
            open_browser: bool = True):
     demo = build(lib or VoiceLibrary(), cloner or Cloner())
     demo.queue(default_concurrency_limit=1).launch(
-        server_port=port, share=share, inbrowser=open_browser, css=CSS,
-        theme=gr.themes.Soft(primary_hue="amber", secondary_hue="cyan"),
+        server_port=port, share=share, inbrowser=open_browser, css=CSS, show_error=True,
+        # Cairo covers Arabic and Latin, so mixed labels like "الكلام · Text" shape correctly
+        theme=gr.themes.Soft(primary_hue="amber", secondary_hue="cyan",
+                             font=[gr.themes.GoogleFont("Cairo"), "Segoe UI", "Tahoma", "sans-serif"]),
     )

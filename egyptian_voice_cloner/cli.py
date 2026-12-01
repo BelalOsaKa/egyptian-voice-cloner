@@ -19,6 +19,16 @@ def _progress(i, n, text):
 
 
 def main(argv=None):
+    try:
+        _main(argv)
+    except (FileExistsError, FileNotFoundError, KeyError, ValueError, RuntimeError) as e:
+        # user-facing mistakes (missing voice, clip too short, OmniVoice not installed...): no traceback
+        msg = e.args[0] if isinstance(e, KeyError) and e.args else e
+        print(f"error: {msg}", file=sys.stderr)
+        sys.exit(1)
+
+
+def _main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="evc", description="Egyptian Voice Cloner: speak Egyptian Arabic in a cloned voice.")

@@ -82,7 +82,8 @@ class VoiceLibrary:
         name = _safe(name)
         folder = self.root / name
         if folder.exists() and not overwrite:
-            raise FileExistsError(f"Voice '{name}' already exists (use overwrite).")
+            raise FileExistsError(f"Voice '{name}' already exists. Pick another name, or replace it "
+                                  "(--overwrite on the command line, the 'Replace' box in the app).")
         wav = load_clip(clip_path)
         seconds = len(wav) / SR
         text = (text or "").strip() or None

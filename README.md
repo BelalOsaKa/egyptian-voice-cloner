@@ -6,6 +6,11 @@ It runs on your own PC, so it works offline once installed, and it fits a 4 GB G
 
 > اكتب أي كلام بالعامية المصرية واسمعه بصوتك. سجّل ١٠ ثواني بصوتك مرة واحدة، وبعدها حوّل أي سكريبت لفويس أوفر.
 
+![The web app: type Egyptian-Arabic text, pick your saved voice, press Generate](docs/screenshot-speak.png)
+
+🔊 **Hear it:** [docs/demo.mp4](docs/demo.mp4). This is the sentence above, generated in the author's own
+cloned voice from an 11-second reference clip.
+
 Built on **[VoiceTut-TTS](https://github.com/MohammedAly22/VoiceTuT-TTS)** by Mohammed Aly, an
 Egyptian-Arabic fine-tune of [OmniVoice](https://github.com/k2-fsa/OmniVoice). The speech model is
 theirs. This app adds what you need to use it day to day:
@@ -17,6 +22,7 @@ theirs. This app adds what you need to use it day to day:
 | ⚡ **Encodes your voice once** | Your reference clip is processed once per voice, not once per sentence. |
 | 🔢 **Egyptian number reading** | Numbers, dates, times and prices are read the Egyptian way (`3:30` → تلاتة ونص), courtesy of VoiceTut's normalizer. |
 | 🖥️ **Web app + command line** | A simple Arabic/English web UI, and an `evc` command for scripts and automation. |
+| 🧮 **Fast on small GPUs** | At start-up it measures your GPU and picks the fastest precision. That makes it 5–6× faster on GTX 16xx cards, where fp16 is slower than fp32. |
 | 🐢 **Install on bad internet** | `scripts/get_torch.py` downloads the 2.6 GB PyTorch with resume and checksum checks. |
 
 ## Install
@@ -25,17 +31,18 @@ You need **Python 3.10–3.12**, and preferably an **NVIDIA GPU with 4 GB or mor
 It also runs on the CPU, but much more slowly.
 
 ```bash
-git clone https://github.com/<you>/egyptian-voice-cloner.git
+git clone https://github.com/BelalOsaKa/egyptian-voice-cloner.git
 cd egyptian-voice-cloner
 python -m venv .venv
 # Windows:  .venv\Scripts\activate      macOS/Linux:  source .venv/bin/activate
+python -m pip install --upgrade pip      # new venvs ship an old pip that can't resume downloads
 
 # 1. PyTorch for your GPU (resumable download; use --cuda cpu without an NVIDIA GPU)
 python scripts/get_torch.py
 
-# 2. Everything else (the constraints file keeps the GPU build of torch)
+# 2. Everything else, including OmniVoice from GitHub (the constraints file keeps the GPU build of torch)
 pip install -c wheels/constraints.txt -r requirements.txt
-pip install -e .
+pip install -e .                         # adds the `evc` command
 ```
 
 On a fast, stable connection you can skip step 1's helper and run
@@ -55,6 +62,8 @@ python app.py        # or: evc ui
 Then open http://localhost:7860:
 1. **صوت جديد · New voice**: give it a name, upload or record 5–15 s of clear speech, and type exactly what you said.
 2. **اتكلم · Speak**: pick the voice, paste your script, and press Generate. Then play or download the WAV.
+
+<img src="docs/screenshot-new-voice.png" alt="Saving a new voice from a short clip" width="720">
 
 ### Command line
 

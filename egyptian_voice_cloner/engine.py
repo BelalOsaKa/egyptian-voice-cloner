@@ -81,6 +81,14 @@ class Cloner:
             import torch
             from voicetut_tts import VoiceTutTTS
 
+            try:
+                import omnivoice  # noqa: F401  (VoiceTut needs it, but it is not on PyPI)
+            except ImportError:
+                raise RuntimeError(
+                    "OmniVoice is not installed. It is not on PyPI, so install it from GitHub:\n"
+                    "    pip install -c wheels/constraints.txt -r requirements.txt\n"
+                    "or: pip install git+https://github.com/k2-fsa/OmniVoice.git") from None
+
             dev = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
             cuda = dev.startswith("cuda")
             if self.dtype is None:
